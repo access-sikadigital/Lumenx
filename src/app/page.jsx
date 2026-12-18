@@ -7,6 +7,8 @@ import Stats from "@/components/Stats";
 import Process from "@/components/Process";
 import RebatesBand from "@/components/RebatesBand";
 import Reviews from "@/components/Reviews";
+import VideoStories from "@/components/VideoStories";
+import { videoSchema } from "@/lib/videos";
 import Faq from "@/components/Faq";
 import CTA from "@/components/CTA";
 import { SITE, OFFICES, SERVICES, OG_IMAGE } from "@/lib/site";
@@ -58,6 +60,7 @@ const jsonLd = {
       inLanguage: "en-AU",
       publisher: { "@id": `${SITE.domain}/#organization` },
     },
+    ...videoSchema(SITE.domain),
   ],
 };
 
@@ -95,6 +98,7 @@ export default function HomePage() {
       <Stats />
       <Process />
       <RebatesBand />
+      <VideoStories />
       <Reviews />
       <Faq />
       <CTA />

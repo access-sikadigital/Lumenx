@@ -10,6 +10,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import PageHero from "@/components/PageHero";
 import CTA from "@/components/CTA";
 import TrustBadges from "@/components/TrustBadges";
+import VideoStories from "@/components/VideoStories";
 import { REVIEWS_PAGE } from "@/lib/reviews";
 import { REVIEWS } from "@/lib/site";
 
@@ -195,6 +196,7 @@ export default function ReviewsPage() {
           { label: "Reviews", href: "/reviews" },
         ]}
       />
+      <VideoStories eyebrow="Watch" heading="Hear it from a Lumenx customer." className="bg-cloud" />
       <Intro />
       <Wall />
       <Accreditations />

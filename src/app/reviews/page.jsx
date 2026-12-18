@@ -1,6 +1,7 @@
 import ReviewsPage from "@/components/ReviewsPage";
 import { REVIEWS_PAGE } from "@/lib/reviews";
 import { SITE, OG_IMAGE } from "@/lib/site";
+import { videoSchema } from "@/lib/videos";
 
 export const metadata = {
   title: REVIEWS_PAGE.seoTitle,
@@ -44,6 +45,7 @@ const jsonLd = {
         { "@type": "ListItem", position: 2, name: "Reviews", item: `${SITE.domain}/reviews/` },
       ],
     },
+    ...videoSchema(SITE.domain),
   ],
 };
 
