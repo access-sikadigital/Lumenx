@@ -5,7 +5,7 @@ import { VIDEOS } from "@/lib/videos";
 
 // Click-to-play video card. Nothing but the poster image loads until the
 // visitor presses play (preload="none"), so the videos cost no page speed.
-function VideoCard({ v }) {
+export function VideoCard({ v }) {
   const ref = useRef(null);
   const [playing, setPlaying] = useState(false);
 

@@ -5,7 +5,11 @@ import { useId } from "react";
 import { useAuState } from "@/lib/state-context";
 import StateSelector from "@/components/StateSelector";
 import { ENERGY } from "@/components/illustrations/kit";
+import { VideoCard } from "@/components/VideoStories";
 import { SITE } from "@/lib/site";
+import { VIDEOS } from "@/lib/videos";
+
+const TIM_VIDEO = VIDEOS.find((v) => v.id === "tim-bishop");
 
 /**
  * The Commercial page.
@@ -17,10 +21,9 @@ import { SITE } from "@/lib/site";
  * and a page that looks identical to the residential one tells them this is
  * a residential company having a go at commercial.
  *
- * The case studies are PLACEHOLDERS and are rendered as visibly empty slots.
- * The client brief is explicit: 2 to 3 real commercial case studies are
- * needed before the page is promoted. Showing invented ones, or stock photos
- * standing in for projects, would be fabricating proof.
+ * There are no commercial case studies yet: Lumenx still has to supply 2 to 3
+ * real ones. Until then the page shows a real customer video instead of empty
+ * slots. Do not invent projects or caption stock photos as Lumenx jobs.
  */
 
 const STEPS = [
@@ -300,39 +303,33 @@ export default function CommercialPage() {
         </div>
       </section>
 
-      {/* ---------------- case studies (empty on purpose) ---------------- */}
+      {/* ---------------- customer story ----------------
+          Tim runs a business, but whether this install is a commercial job is
+          not confirmed, so nothing here calls it one. Quotes are verbatim from
+          the video. Add project cards (photo, business type, suburb, kW, kWh,
+          saving) only once Lumenx supplies real details. */}
       <section className="bg-cloud" style={{ paddingTop: "clamp(3.5rem,8vh,6rem)", paddingBottom: "clamp(3.5rem,8vh,6rem)" }}>
         <div className="shell">
-          <p className="eyebrow mb-5 text-ember">Commercial projects</p>
-          <h2 className="t-h2 max-w-[20ch] text-blue">Real sites, real numbers.</h2>
+          <p className="eyebrow mb-5 text-ember">Customer story</p>
+          <h2 className="t-h2 max-w-[20ch] text-blue">Hear it from a business owner.</h2>
 
-          {/* THESE ARE EMPTY SLOTS, NOT PLACEHOLDER CONTENT.
-              The brief asks for 2 to 3 real commercial case studies before
-              this page is promoted. Inventing them, or dropping in stock
-              photography captioned as a Lumenx project, would be fabricating
-              proof. The frames show the shape the content needs so Lumenx can
-              see exactly what to send: a drone photo, business type, suburb,
-              kW, kWh, year, and the annual saving or payback. */}
-          <ul className="mt-[clamp(2rem,4vw,3rem)] grid gap-[clamp(1rem,1.6vw,1.5rem)] md:grid-cols-3">
-            {[0, 1, 2].map((i) => (
-              <li key={i} className="overflow-hidden rounded-[20px] border border-dashed border-blue/25 bg-paper">
-                <div className="grid aspect-[4/3] place-items-center bg-blue/[0.04]">
-                  <span className="text-[0.8rem] text-ink-soft">Drone photo of project</span>
-                </div>
-                <div className="p-5">
-                  <p className="text-[0.8rem] text-ink-soft">Business type · Suburb</p>
-                  <p className="mt-1.5 text-[0.9rem] font-semibold text-blue">
-                    [kW] solar · [kWh] battery · [year]
-                  </p>
-                  <p className="mt-1 text-[0.86rem] text-ink-soft">Annual saving or payback</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-
-          <p className="mt-6 text-[0.84rem] text-ink-soft">
-            Case studies are added as projects are completed and the owner agrees to be named.
-          </p>
+          <div className="mt-[clamp(2rem,4vw,3rem)] grid items-center gap-[clamp(2rem,4vw,4rem)] lg:grid-cols-[1.35fr_1fr]">
+            <VideoCard v={TIM_VIDEO} />
+            <div>
+              <blockquote className="font-[family-name:var(--font-display)] text-[clamp(1.25rem,1.9vw,1.75rem)] font-bold leading-snug text-blue">
+                &ldquo;Lumenx have under-promised and over-delivered, which is a rarity in this
+                sort of industry.&rdquo;
+              </blockquote>
+              <p className="mt-5 text-[0.95rem] font-semibold text-blue">Tim Bishop</p>
+              <p className="mt-1 text-[0.88rem] text-ink-soft">
+                Founder, Man With A Van, a Melbourne moving company
+              </p>
+              <p className="mt-6 max-w-[48ch] text-[0.95rem] leading-relaxed text-ink">
+                Tim&rsquo;s site had difficult access and complex cable runs. In the video he
+                explains why he chose Lumenx and what the team was like to deal with.
+              </p>
+            </div>
+          </div>
         </div>
       </section>
 
